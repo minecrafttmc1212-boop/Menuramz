@@ -5,7 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: unzip -q AML_ImGui_RMZ_MENU.zip
+      - run: unzip -q '*.zip'
+      - name: Ambil folder mod
+        run: |
+          if [ ! -f AML_ImGui-master/mod/amlmod.h ]; then
+            git clone --depth 1 https://github.com/RusJJ/AndroidModLoader aml
+            cp -r aml/mod AML_ImGui-master/
+          fi
       - uses: nttld/setup-ndk@v1
         id: ndk
         with:
