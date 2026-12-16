@@ -1,0 +1,18 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: unzip -q AML_ImGui_RMZ_MENU.zip
+      - uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r24
+      - run: ${{ steps.ndk.outputs.ndk-path }}/ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=./Android.mk NDK_APPLICATION_MK=./Application.mk
+        working-directory: AML_ImGui-master
+      - uses: actions/upload-artifact@v6
+        with:
+          name: libDearImGui
+          path: AML_ImGui-master/libs
